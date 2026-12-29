@@ -1,67 +1,211 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Cricket Dash</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Margin Cricket</title>
+<meta name="claude:search" content="A cartoon cricket batting game seen from behind the batter in a floodlit stadium. Tap left, middle or right to time and aim shots past the fielders, with three wickets per innings.">
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100svh;background:#101c2b;color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:14px}
-.game{width:min(100%,520px);background:#172b3d;border:2px solid #35566a;border-radius:24px;overflow:hidden;box-shadow:0 18px 60px #0008}
-.top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:#20394c}.brand{font-weight:900;letter-spacing:1.5px;color:#ffe27a}.score{text-align:right;font-size:13px;color:#c5d8e2}.score b{font-size:25px;color:white;display:block;line-height:1.1}
-.stage{position:relative;background:linear-gradient(#8dd5e5 0%,#d7edc9 56%,#6dbb65 56%,#3d914e 100%);height:min(66vh,470px);min-height:350px;overflow:hidden;touch-action:manipulation}
-.sun{position:absolute;right:12%;top:8%;width:54px;height:54px;border-radius:50%;background:#fff2a6;box-shadow:0 0 45px #fff7a0}
-.cloud{position:absolute;top:16%;left:10%;width:80px;height:25px;background:#ffffffb8;border-radius:30px}.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%;width:34px;height:34px;top:-14px;left:15px}.cloud:after{left:40px;top:-8px}
-.stands{position:absolute;top:38%;left:0;right:0;height:18%;background:repeating-linear-gradient(90deg,#e8b65a 0 9px,#e28b55 9px 18px);opacity:.75;border-top:5px solid #fff5;border-bottom:5px solid #fff5}
-.field{position:absolute;bottom:-20%;left:-15%;width:130%;height:58%;background:#55a958;border-radius:50% 50% 0 0;border-top:6px solid #c8e89a}
-.pitch{position:absolute;bottom:9%;left:27%;width:46%;height:42%;background:#cba77b;border-radius:48% 48% 12% 12%;border:3px solid #e5c89c;box-shadow:inset 0 0 0 2px #a9825e}
-.crease{position:absolute;left:10%;right:10%;height:3px;background:#fff;opacity:.8}.crease.one{top:16%}.crease.two{bottom:16%}
-.stumps{position:absolute;bottom:11%;left:50%;transform:translateX(-50%);height:35px;width:29px;border-bottom:4px solid #f8f0d0;display:flex;justify-content:space-between}.stumps i{height:31px;width:4px;background:#fff3d6;border-radius:3px}
-.batter{position:absolute;bottom:14%;left:57%;width:70px;height:115px;z-index:4;transform:translateX(-50%)}
-.head{position:absolute;top:0;left:23px;width:28px;height:30px;border-radius:50%;background:#8c5637;border:3px solid #f3d6a4}
-.helmet{position:absolute;top:-3px;left:17px;width:39px;height:17px;border-radius:15px 15px 4px 4px;background:#e84c4c;border:3px solid #8d3030;z-index:2}
-.body{position:absolute;top:29px;left:17px;width:40px;height:47px;border-radius:12px 12px 7px 7px;background:#f2f2e9;border:3px solid #527e9d}
-.leg{position:absolute;top:70px;width:12px;height:37px;background:#244f83;border-radius:8px}.leg.l{left:23px;transform:rotate(8deg)}.leg.r{left:42px;transform:rotate(-8deg)}
-.bat{position:absolute;top:42px;left:52px;width:11px;height:70px;background:#c58a43;border:2px solid #80562d;border-radius:5px;transform:rotate(-28deg);transform-origin:top}
-.batter.swing{animation:body-swing .38s ease-out}
-.batter.swing .bat{animation:swing .38s cubic-bezier(.2,.8,.2,1)}
-@keyframes swing{0%{transform:rotate(-28deg)}38%{transform:rotate(78deg)}68%{transform:rotate(48deg)}100%{transform:rotate(-28deg)}}
-@keyframes body-swing{0%{transform:translateX(-50%) rotate(0)}35%{transform:translateX(-50%) rotate(-9deg)}70%{transform:translateX(-50%) rotate(5deg)}100%{transform:translateX(-50%) rotate(0)}}
-.bowler.deliver{animation:runup .72s ease-in forwards}
-.bowler.deliver .bbody{animation:bowler-body .72s ease-in-out}
-.bowler.deliver .blegs{animation:bowler-legs .18s linear infinite alternate}
-@keyframes runup{0%{transform:translateX(0)}65%{transform:translateX(42px)}100%{transform:translateX(56px)}}
-@keyframes bowler-body{0%,100%{transform:rotate(0)}45%{transform:rotate(-16deg)}75%{transform:rotate(22deg)}}
-@keyframes bowler-legs{to{transform:skewX(18deg) scaleY(.88)}}
-.ball.bounce{animation:ball-bounce .28s ease-out}
-@keyframes ball-bounce{0%{transform:scale(1)}45%{transform:scale(1.18,.78)}100%{transform:scale(1.1)}}
-.bowler{position:absolute;bottom:17%;left:20%;width:45px;height:90px;z-index:3}.bhead{width:23px;height:23px;margin:auto;background:#9a6241;border-radius:50%}.bbody{width:30px;height:37px;margin:auto;background:#f0f0e8;border:2px solid #58809b;border-radius:8px}.blegs{width:28px;height:30px;margin:auto;border-left:8px solid #315d8b;border-right:8px solid #315d8b}
-.ball{position:absolute;z-index:6;width:15px;height:15px;border-radius:50%;background:#d9483e;border:2px solid #fff2;box-shadow:0 2px 6px #0007;left:22%;top:55%;display:none}
-.hint{position:absolute;top:12px;left:0;right:0;text-align:center;color:#18364a;font-weight:900;font-size:clamp(17px,4vw,22px);text-shadow:0 1px #fff8;pointer-events:none}
-.tap{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#163b52d9;border:1px solid #ffffff70;border-radius:30px;padding:9px 17px;font-weight:800;font-size:13px;white-space:nowrap}
-.bottom{padding:15px 18px 18px;text-align:center;background:#172b3d}.instruction{font-size:13px;color:#b8cbd7;margin-bottom:12px}.hit{width:100%;border:0;border-radius:15px;padding:17px;background:linear-gradient(180deg,#ffe47d,#ffb83d);color:#4b3510;font-size:20px;font-weight:1000;letter-spacing:1px;box-shadow:0 5px 0 #bb7b25;touch-action:manipulation}.hit:active{transform:translateY(3px);box-shadow:0 2px 0 #bb7b25}.new{margin-top:12px;border:1px solid #567487;background:#29465b;color:white;border-radius:12px;padding:10px 18px;font-weight:700}
-.overlay{position:absolute;inset:0;background:#102538d9;z-index:10;display:grid;place-items:center;text-align:center;padding:24px}.panel{max-width:310px}.panel h1{font-size:32px;margin:0 0 8px;color:#ffe27a}.panel p{color:#d2e0e8;line-height:1.5}.start{border:0;background:#ffe27a;color:#483514;padding:14px 30px;border-radius:14px;font-size:17px;font-weight:900}
-@media(max-height:700px){.stage{height:55vh;min-height:310px}.bottom{padding:10px 15px 14px}}
-</style></head>
-<body><main class="game">
-<header class="top"><div class="brand">🏏 CRICKET DASH</div><div class="score">RUNS <b id="runs">0</b></div><div class="score">WICKETS <b id="wickets">0/5</b></div></header>
-<section class="stage" id="stage" aria-label="Cricket game field">
-<div class="sun"></div><div class="cloud"></div><div class="stands"></div><div class="field"></div><div class="pitch"><div class="crease one"></div><div class="crease two"></div><div class="stumps"><i></i><i></i><i></i></div></div>
-<div class="bowler"><div class="bhead"></div><div class="bbody"></div><div class="blegs"></div></div>
-<div class="batter" id="batter"><div class="helmet"></div><div class="head"></div><div class="body"></div><div class="leg l"></div><div class="leg r"></div><div class="bat"></div></div>
-<div class="ball" id="ball"></div><div class="hint" id="hint">READY TO BAT?</div><div class="tap">TAP WHEN THE BALL REACHES YOU</div>
-<div class="overlay" id="overlay"><div class="panel"><h1>🏏 Cricket Dash</h1><p>Watch the ball. Time your swing. Hit boundaries and build your best score!</p><button class="start" id="start">START MATCH</button></div></div>
-</section>
-<footer class="bottom"><div class="instruction" id="instruction">Tap the button or anywhere on the field to swing.</div><button class="hit" id="hit">⚡ HIT THE BALL</button><br><button class="new" id="restart">↻ Restart match</button></footer>
-</main>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:#14213d;color:#fff;font:18px "Gochi Hand",cursive;text-align:center}
+.game{position:relative;width:min(100%,62vh);margin:auto}
+canvas{display:block;width:100%;touch-action:manipulation;cursor:pointer;user-select:none}
+.game button{position:absolute;right:4%;bottom:3%;width:23%;aspect-ratio:1;padding:0;border-width:5px;box-shadow:0 5px 0 #14213d;user-select:none}
+.game button:active{transform:translateY(4px);box-shadow:none}
+p{margin:8px}
+.row{display:flex;gap:8px;max-width:420px;margin:8px auto;padding:0 8px}
+button{flex:1;padding:16px;font:30px "Gochi Hand",cursive;color:#14213d;background:#ffd23f;border:3px solid #fff;border-radius:40px;touch-action:manipulation}
+</style>
+</head>
+<body>
+<div class="game">
+<canvas id="c" width="720" height="960" aria-label="Cricket game. Press Bat to hit."></canvas>
+<button>Bat</button>
+</div>
+<p>Press Bat when the ball reaches the yellow ring. Better timing scores more.</p>
 <script>
-const $=id=>document.getElementById(id), stage=$('stage'), ball=$('ball'), hint=$('hint'), batter=$('batter');
-let runs=0,wickets=0,active=false,delivering=false,hitDone=false,ballX=22,startTime=0,duration=1450,raf=0;
-function update(){ $('runs').textContent=runs; $('wickets').textContent=wickets+'/5';}
-function message(t){hint.textContent=t;}
-function start(){runs=0;wickets=0;active=true;delivering=false;update();$('overlay').style.display='none';$('instruction').textContent='Wait for the ball… then tap at the perfect moment.';nextBall();}
-function nextBall(){if(!active)return;if(wickets>=5){end();return;}delivering=true;hitDone=false;ballX=22;duration=1650+Math.random()*350;ball.style.display='block';ball.classList.remove('bounce');ball.style.left=ballX+'%';ball.style.top='48%';$('stage').querySelector('.bowler').classList.remove('deliver');void $('stage').querySelector('.bowler').offsetWidth;$('stage').querySelector('.bowler').classList.add('deliver');message('BOWLER RUNS IN…');startTime=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(move);}
-function move(now){if(!delivering)return;let p=Math.min(1,(now-startTime)/duration);ballX=22+p*39;ball.style.left=ballX+'%';let bounce=Math.max(0,Math.sin(Math.min(1,Math.max(0,(p-.55)*5))*Math.PI));ball.style.top=(48+p*8-bounce*12)+'%';ball.style.transform='scale('+(0.8+p*.65)+')';if(p>.57&&p<.61&&!ball.classList.contains('bounce')){ball.classList.add('bounce');message('BOUNCE! HIT NOW!');}else if(p>.72){message('NOW!');}if(p<1){raf=requestAnimationFrame(move);}else{delivering=false;ball.style.display='none';$('stage').querySelector('.bowler').classList.remove('deliver');if(!hitDone)miss();}}
-function swing(){if(!active||!delivering||hitDone)return;hitDone=true;delivering=false;cancelAnimationFrame(raf);$('stage').querySelector('.bowler').classList.remove('deliver');batter.classList.remove('swing');void batter.offsetWidth;batter.classList.add('swing');let p=(performance.now()-startTime)/duration;let quality=1-Math.min(1,Math.abs(p-.78)/.30);if(quality>.2){let n=quality>.83?(Math.random()<.5?4:6):quality>.48?(Math.random()<.5?1:2):1;message(n===6?'SIX!':n===4?'FOUR!':n+' RUN'+(n>1?'S':''));$('instruction').textContent=quality>.83?'Perfect timing! Watch it fly!':'Good contact!';let sx=parseFloat(ball.style.left)||60,sy=parseFloat(ball.style.top)||55;ball.classList.remove('bounce');ball.style.display='block';let t0=performance.now();function shot(now){let q=Math.min(1,(now-t0)/(n>=4?850:420));ball.style.left=(sx+q*(n>=4?35:12))+'%';ball.style.top=(sy-q*(n>=4?52:10)-Math.sin(q*Math.PI)*9)+'%';ball.style.transform='scale('+(1-q*.45)+')';if(q<1)requestAnimationFrame(shot);else{ball.style.display='none';runs+=n;update();}}requestAnimationFrame(shot);}else{wickets++;message('BOWLED! WICKET!');$('instruction').textContent='Missed the timing. Next ball!';ball.style.display='none';update();}setTimeout(()=>{batter.classList.remove('swing');if(active)nextBall();},1050);}
-function miss(){wickets++;message('MISSED! WICKET!');$('instruction').textContent='Watch the ball a little longer next time.';update();setTimeout(()=>{if(active)nextBall();},950);}
-function end(){active=false;delivering=false;ball.style.display='none';$('overlay').style.display='grid';$('overlay').innerHTML='<div class="panel"><h1>INNINGS OVER</h1><p>You scored <b>'+runs+'</b> runs with <b>'+wickets+'</b> wickets down.</p><p>Can you beat that score?</p><button class="start" id="again">PLAY AGAIN</button></div>';$('again').onclick=start;}
-$('start').onclick=start;$('hit').onclick=swing;$('restart').onclick=()=>{active=false;cancelAnimationFrame(raf);$('overlay').innerHTML='<div class="panel"><h1>🏏 Cricket Dash</h1><p>Watch the ball. Time your swing. Hit boundaries and build your best score!</p><button class="start" id="start">START MATCH</button></div>';$('overlay').style.display='grid';$('start').onclick=start;message('READY TO BAT?');};stage.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;swing();});window.addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();swing();}});
-</script></body></html>
+const c=document.getElementById('c'),g=c.getContext('2d');g.scale(2,2);
+let runs=0,outs=0,best=0,state='idle',t=0,msg='Tap to play',p=0,dur=1.2,swerve=0,swing=0,dir=0,shot,level=1,target=20,deep=[],swung=false,last=0,audio;
+try{best=+localStorage.getItem('best')||0}catch(e){}
+const INK='#14213d',SKIN='#e0a272';
+function fill(col,fn){g.beginPath();fn();g.fillStyle=col;g.fill();g.lineWidth=2.5;g.strokeStyle=INK;g.stroke()}
+const oval=(col,x,y,rx,ry=rx)=>fill(col,()=>g.ellipse(x,y,rx,ry,0,0,7));
+const rect=(col,x,y,w,h,r=4)=>fill(col,()=>g.roundRect(x,y,w,h,r));
+function limb(col,w,x1,y1,x2,y2){
+  g.lineCap='round';
+  for(const [s,k] of[[INK,w+4],[col,w]]){g.strokeStyle=s;g.lineWidth=k;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
+}
+function player(x,y,k,shirt,arm=0,step=0){
+  g.save();g.translate(x,y);g.scale(k,k);
+  oval('#0003',0,0,20,5);
+  limb('#f4f4f4',9,-7,-28,-9,-3-Math.max(step,0)*1.6);limb('#f4f4f4',9,7,-28,9,-3-Math.max(-step,0)*1.6);
+  rect(shirt,-14,-60,28,34,10);
+  limb(SKIN,6,-12,-52,-24,-36);limb(SKIN,6,12,-52,24,-36-arm*42);
+  oval(SKIN,0,-74,15);
+  fill(shirt,()=>{g.arc(0,-78,16,Math.PI,0);g.closePath()});
+  g.fillStyle=INK;g.fillRect(-7,-74,3,4);g.fillRect(4,-74,3,4);
+  g.beginPath();g.arc(0,-68,5,.2,2.9);g.lineWidth=2;g.stroke();
+  g.restore();
+}
+function batter(){
+  const x=140,y=452,s=swing>0?1-swing/.3:0;
+  oval('#0003',x+8,y,42,8);
+  limb('#fff',17,x-12,y-50,x-18,y-6);limb('#fff',17,x+14,y-50,x+22,y-6);
+  rect('#1769e0',x-26,y-112,52,68,18);
+  oval('#0d47a1',x,y-132,25);rect(SKIN,x-9,y-112,18,8);
+  const hx=x+30,hy=y-76+Math.sin(performance.now()/350)*2;
+  const lift=state==='ball'?Math.max(0,Math.min((p-.3)/.4,1)):0;
+  let a=1.25-lift*1.5;
+  if(swung)a=swing>0?-.25+(1-(1-s)**3)*4.1+dir*.3:state==='idle'?1.25:3.85+dir*.3;
+  g.save();g.translate(hx,hy);g.rotate(a);
+  rect('#8a5a2b',0,-3,24,6);rect('#e8c27e',22,-8,54,16,6);g.restore();
+  limb('#1769e0',11,x-16,y-98,hx,hy);limb('#1769e0',11,x+20,y-98,hx,hy);
+  oval('#fff',hx,hy,8);
+}
+function stadium(){
+  const now=performance.now(),big=state==='hit'&&shot.r>=4;
+  g.fillStyle='#232f5e';g.fillRect(0,0,360,70);
+  g.fillStyle='#4a5578';g.fillRect(0,70,360,100);
+  const col=['#ffd23f','#ff6b6b','#fff','#4ade80','#60a5fa'];
+  for(let r=0;r<7;r++)for(let i=0;i<38;i++){
+    g.fillStyle=col[(i*3+r*7)%5];g.beginPath();
+    g.arc(i*10+(r%2)*5,80+r*13-(big?Math.abs(Math.sin(now/90+i+r*3))*7:0),4,0,7);g.fill();
+  }
+  for(const x of[30,330]){
+    limb('#8d97b5',4,x,70,x,24);rect('#fffbd0',x-22,10,44,22);
+  }
+  g.fillStyle='#3fa34d';g.fillRect(0,170,360,310);
+  oval('#4cbb5a',180,355,230,180);
+  rect('#1769e0',-4,164,368,12,0);
+  fill('#e3c58f',()=>{g.moveTo(156,215);g.lineTo(204,215);g.lineTo(285,480);g.lineTo(75,480)});
+  g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.moveTo(100,415);g.lineTo(260,415);g.stroke();
+}
+function noise(len,freq,vol){
+  try{
+    audio=audio||new AudioContext();audio.resume();
+    const n=audio.sampleRate*len|0,b=audio.createBuffer(1,n,audio.sampleRate),d=b.getChannelData(0);
+    for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)*vol;
+    const s=audio.createBufferSource(),f=audio.createBiquadFilter();
+    f.type='bandpass';f.frequency.value=freq;s.buffer=b;s.connect(f).connect(audio.destination);s.start();
+  }catch(e){}
+}
+function next(){
+  const gap=Math.random()*3|0;
+  deep=[-1,0,1].filter((d,i)=>i!==gap&&Math.random()<.85);
+  state='run';t=0;p=0;swing=0;swung=false;msg='';
+  dur=Math.max(.75,1.4-level*.09-Math.random()*.25);swerve=(Math.random()-.5)*60;
+  const kind=Math.random()*3|0;
+  dur*=[.82,1.2,1][kind];
+  if(kind===2)swerve=(Math.random()<.5?-1:1)*75;
+  msg=['Fast ball','Slow ball','Spin ball'][kind];
+}
+function finish(r,text,to,arc){
+  shot={r,text,to,arc,from:ball()};state='hit';t=0;msg=text;
+}
+function hit(){
+  if(state==='over'&&t<1)return;
+  if(state==='idle'||state==='over'){runs=outs=0;level=1;target=20;next();return}
+  if(state!=='ball'||swung)return;
+  swung=true;
+  const e=(p-1)*dur,a=Math.abs(e),when=e<0?'Early':'Late',d=e<-.03?-1:e>.03?1:0,x=180+d*135,guard=deep.includes(d);
+  swing=.3;dir=d;
+  if(a>.2){msg=when+'!';return}
+  noise(.09,1800,.8);
+  if(a>.14){finish(-1,when+' edge, caught!',[180+d*40,430],60);return}
+  let r=a<.05?6:a<.095?4:2;
+  if(r===6){finish(6,'Perfect! SIX!',[x,100],150)}
+  else if(guard){r===4?finish(2,'Fielder stops it, 2',[x,235],30):finish(-1,'Caught!',[x,205],80)}
+  else finish(r,r===4?'Great shot, FOUR!':when+' hit, 2 runs',[x,r===4?175:260],30);
+  if(shot.r>0){
+    runs+=shot.r;
+    if(runs>best){best=runs;try{localStorage.setItem('best',best)}catch(e){}}
+    if(shot.r>=4)noise(1.4,800,.5);
+    if(runs>=target){
+      level++;target+=16+level*4;outs=Math.max(0,outs-1);
+      msg='Level '+level+'!';
+    }
+  }
+}
+function ball(){
+  const q=p*p*.6+p*.4,h=p<.65?55*Math.cos(p/.65*Math.PI/2):55*Math.sin((p-.65)/.7*Math.PI);
+  return[180+swerve*Math.sin(Math.min(p,1)*Math.PI),215+q*195-h*(.4+q*.6),3+q*6];
+}
+function text(s,x,y,size){
+  g.font=size+'px "Gochi Hand",cursive';g.textAlign='center';
+  g.lineWidth=6;g.strokeStyle=INK;g.lineJoin='round';g.strokeText(s,x,y,340);
+  g.fillStyle='#fff';g.fillText(s,x,y,340);
+}
+function draw(){
+  g.save();
+  if(state==='hit'&&shot.r===6&&t<.35)g.translate((Math.random()-.5)*8,(Math.random()-.5)*8);
+  stadium();
+  for(const d of[-1,0,1]){
+    const on=deep.includes(d),run=state==='hit'&&dir===d&&on?Math.sin(t*20)*5:0;
+    if(on)player(180+d*135,d?235:205,.55,'#e8552d',state==='hit'&&dir===d?1:0,run);
+  }
+  const u=state==='run'?Math.min(t/.8,1):state==='idle'?0:1;
+  const bx=228-u*42,by=192+u*32,k=.52+u*.22,running=state==='run';
+  player(bx,by-(running?Math.abs(Math.sin(t*16))*4:0),k,'#e8552d',0,running?Math.sin(t*16)*7:0);
+  const spin=running&&u>.6?(u-.6)/.4:state==='ball'&&t<.3?1+t/.3:-1;
+  if(spin>=0){
+    const an=Math.PI/2-spin*Math.PI*1.5,sx=bx+12*k,sy=by-52*k;
+    const hx=sx+Math.cos(an)*30*k,hy=sy+Math.sin(an)*30*k;
+    limb(SKIN,5,sx,sy,hx,hy);
+    if(running)oval('#d62828',hx,hy,3);
+  }
+  if(state==='ball'){
+    g.strokeStyle='#ffd23f';g.lineWidth=4;g.beginPath();g.ellipse(180,355,18,18,0,0,7);g.stroke();
+  }
+  for(const x of[-18,0,18])limb('#f7e3a1',6,180+x,474,180+x,432);
+  if(state==='ball'){
+    const now=p,q=p*p*.6+p*.4;
+    for(let i=4;i>0;i--){p=Math.max(0,now-i*.025);const[x,y,r]=ball();g.fillStyle='rgba(214,40,40,'+(.4-i*.08)+')';g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+    p=now;
+    const[x,y,r]=ball();
+    g.fillStyle='#0004';g.beginPath();g.ellipse(x,215+q*205,r*1.2,r*.45,0,0,7);g.fill();
+    if(p>.64&&p<.8){g.fillStyle='rgba(255,240,200,'+(.8-p)*5+')';for(let i=-2;i<3;i++){g.beginPath();g.arc(180+i*(p-.6)*90,348,5,0,7);g.fill()}}
+    oval('#d62828',x,y,r);
+  }
+  batter();
+  if(state==='hit'){
+    const k=Math.min(t/.8,1),[x,y]=shot.from,[tx,ty]=shot.to;
+    oval('#d62828',x+(tx-x)*k,y+(ty-y)*k-Math.sin(k*Math.PI)*shot.arc,9-k*6);
+  }
+  rect('#14213dcc',8,38,344,28,8);
+  text(`Runs ${runs}    Wickets ${3-outs}    Best ${best}`,180,58,19);
+  if(state==='hit'&&shot.r>=4)for(let i=0;i<70;i++){
+    g.fillStyle=['#ffd23f','#ff6b6b','#60a5fa','#fff'][i%4];
+    g.fillRect((i*53+Math.sin(t*5+i)*12)%360,(i*29+t*190)%480,5,9);
+  }
+  if(state!=='idle'&&state!=='over'){
+    rect('#14213dcc',70,70,220,24,8);
+    text(`Level ${level}: ${target-runs} more to win`,180,88,17);
+  }
+  if(msg)text(msg,180,138,40);
+  if(state==='over')text(`All out for ${runs}. Tap to replay`,180,300,30);
+  g.restore();
+}
+function loop(now){
+  const d=Math.min((now-last)/1000||0,.033);last=now;t+=d;swing=Math.max(0,swing-d);
+  if(state==='run'&&t>.8){state='ball';t=0}
+  else if(state==='ball'){
+    p+=d/dur;
+    if(p>1.2)finish(-1,'Bowled!',[180,455],0);
+  }else if(state==='hit'&&t>1.5){
+    if(shot.r<0&&++outs>=3){state='over';msg='';t=0}else next();
+  }
+  draw();requestAnimationFrame(loop);
+}
+c.addEventListener('pointerdown',e=>{
+  const r=c.getBoundingClientRect();hit(Math.floor((e.clientX-r.left)/r.width*3)-1);
+});
+addEventListener('keydown',e=>{
+  const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:0,Space:0}[e.code];
+  if(d!==undefined){e.preventDefault();if(!e.repeat)hit(d)}
+});
+document.querySelector('button').addEventListener('pointerdown',hit);
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

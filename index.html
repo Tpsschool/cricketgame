@@ -91,6 +91,7 @@ function noise(len,freq,vol){
   }catch(e){}
 }
 function next(){
+  // one side is always left open
   const gap=Math.random()*3|0;
   deep=[-1,0,1].filter((d,i)=>i!==gap&&Math.random()<.85);
   state='run';t=0;p=0;swing=0;swung=false;msg='';
@@ -144,6 +145,7 @@ function draw(){
     const on=deep.includes(d),run=state==='hit'&&dir===d&&on?Math.sin(t*20)*5:0;
     if(on)player(180+d*135,d?235:205,.55,'#e8552d',state==='hit'&&dir===d?1:0,run);
   }
+  for(const x of[-11,0,11])limb('#f7e3a1',4,180+x*.5,215,180+x*.5,192);
   const u=state==='run'?Math.min(t/.8,1):state==='idle'?0:1;
   const bx=228-u*42,by=192+u*32,k=.52+u*.22,running=state==='run';
   player(bx,by-(running?Math.abs(Math.sin(t*16))*4:0),k,'#e8552d',0,running?Math.sin(t*16)*7:0);

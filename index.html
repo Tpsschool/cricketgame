@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#071b26"><title>PitchShift Cricket</title>
+<style>
+:root{color-scheme:dark;--bg:#071b26;--panel:#102e3b;--mint:#8fffd0;--gold:#ffd36b;--muted:#9bb8c0}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#1b5360 0,transparent 55%),var(--bg);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#f2fbf8;display:flex;justify-content:center;padding:18px}
+main{width:min(100%,760px)}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:5px 0 16px}h1{font-size:clamp(25px,6vw,42px);line-height:1;margin:0;letter-spacing:-1.5px}h1 span{color:var(--mint)}.tag{color:var(--muted);font-size:12px;letter-spacing:2px;font-weight:800}
+.panel{background:linear-gradient(145deg,#143b48,#0c2531);border:1px solid #2a5861;border-radius:22px;padding:16px;box-shadow:0 16px 50px #0005}
+.scorebar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.stat{background:#071d27;border-radius:14px;padding:10px;text-align:center}.stat small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px}.stat strong{font-size:24px}
+#field{position:relative;height:clamp(235px,52vw,340px);overflow:hidden;border-radius:17px;background:linear-gradient(#4c9a70 0 15%,#31845b 15% 100%);border:2px solid #6fc58b}
+.sky{position:absolute;inset:0 0 auto;height:34%;background:linear-gradient(#5aa7b6,#b7d89b);opacity:.9}.stands{position:absolute;top:25%;left:0;right:0;height:18%;background:repeating-linear-gradient(90deg,#163e4c 0 12px,#245767 12px 24px);opacity:.75}
+.rope{position:absolute;inset:12% 7% 5%;border:2px solid #d2f1ad;border-radius:50%}.pitch{position:absolute;left:39%;right:39%;top:30%;bottom:8%;background:#d9bd83;border:2px solid #f3dca7;clip-path:polygon(17% 0,83% 0,100% 100%,0 100%)}
+.crease{position:absolute;left:39%;right:39%;height:2px;background:#fff;top:44%}.stumps{position:absolute;left:50%;top:38%;transform:translateX(-50%);height:27px;width:22px;border-bottom:3px solid #fff}.stumps:before{content:"";position:absolute;bottom:0;left:3px;width:3px;height:24px;background:#fff;box-shadow:7px 0 #fff,14px 0 #fff}
+#ball{position:absolute;width:13px;height:13px;border-radius:50%;background:#ff634e;box-shadow:0 0 12px #ffb09b;left:50%;top:50%;display:none}
+.batter{position:absolute;left:50%;bottom:10%;width:18px;height:38px;background:#f6e8c6;border-radius:10px 10px 4px 4px;transform:translateX(-50%)}.batter:before{content:"";position:absolute;top:-11px;left:3px;width:13px;height:13px;border-radius:50%;background:#f1b77e}
+.bat{position:absolute;bottom:14%;left:53%;height:42px;width:7px;background:#f4d38a;border-radius:4px;transform:rotate(24deg);transform-origin:bottom}
+#message{text-align:center;font-weight:750;min-height:26px;margin:12px 0 6px;color:var(--mint)}.hint{text-align:center;color:var(--muted);font-size:13px;margin:0 0 12px}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.shot{border:1px solid #47717a;background:#173f4b;color:white;border-radius:13px;padding:13px 5px;font-weight:800;font-size:14px;cursor:pointer}.shot:active{transform:scale(.97);background:#286071}.shot span{display:block;font-size:10px;color:#b4d0d1;font-weight:500;margin-top:3px}
+.actions{display:flex;gap:9px;margin-top:10px}.primary,.secondary{flex:1;border:0;border-radius:13px;padding:13px;font-weight:900;font-size:15px;cursor:pointer}.primary{background:var(--mint);color:#08232a}.secondary{background:#244c57;color:#fff;border:1px solid #47717a}
+.rules{margin:14px 2px 0;color:var(--muted);font-size:12px;line-height:1.6;text-align:center}
+@media(min-width:600px){.panel{padding:22px}.shot{padding:15px}}
+</style></head>
+<body><main>
+<header><div><div class="tag">A DIFFERENT KIND OF STREET CRICKET</div><h1>Pitch<span>Shift</span></h1></div><div class="tag">ARCADE • 01</div></header>
+<section class="panel">
+<div class="scorebar"><div class="stat"><small>RUNS</small><strong id="runs">0</strong></div><div class="stat"><small>OVERS</small><strong id="overs">0.0</strong></div><div class="stat"><small>WICKETS</small><strong id="wickets">0</strong></div></div>
+<div id="field"><div class="sky"></div><div class="stands"></div><div class="rope"></div><div class="pitch"></div><div class="crease"></div><div class="stumps"></div><div class="batter"></div><div class="bat"></div><div id="ball"></div></div>
+<div id="message">Ready to face your first ball?</div><p class="hint" id="hint">Pick a shot, then time your swing when the ball arrives.</p>
+<div class="controls"><button class="shot" data-shot="safe">DEFEND<span>Steady • lower risk</span></button><button class="shot" data-shot="drive">DRIVE<span>Balanced • classic</span></button><button class="shot" data-shot="loft">LOFT<span>Big hit • risky</span></button></div>
+<div class="actions"><button class="primary" id="bowl">BOWL NEXT BALL</button><button class="secondary" id="restart">RESTART</button></div>
+<p class="rules">THE TWIST: the pitch shifts every over. Read the bounce, choose your shot, and build your score in 5 overs. No downloads. Just play.</p>
+</section></main>
+<script>
+const $=id=>document.getElementById(id);let runs=0,wickets=0,balls=0,shot='drive',active=false,ended=false,phase=0,chosen=false;
+const pitches=[{name:'TRUE BOUNCE',desc:'A friendly pitch. Play your timing.',bias:0},{name:'SLOW SURFACE',desc:'The ball holds up. Lofting is harder.',bias:-1},{name:'GREEN TOP',desc:'Extra movement. Defend carefully.',bias:1},{name:'DUSTY TURNER',desc:'Unpredictable bounce. Take a chance.',bias:2},{name:'NIGHT STREET',desc:'The ball skids under the lights.',bias:0}];
+function update(){ $('runs').textContent=runs;$('wickets').textContent=wickets;$('overs').textContent=Math.floor(balls/6)+'.'+balls%6;}
+function say(a,b){$('message').textContent=a;$('hint').textContent=b;}
+function choose(s){if(active||ended)return;shot=s;chosen=true;document.querySelectorAll('.shot').forEach(x=>x.style.outline=x.dataset.shot===s?'2px solid #8fffd0':'none');say(s.toUpperCase()+' selected','Tap BOWL NEXT BALL when ready.');}
+document.querySelectorAll('.shot').forEach(x=>x.addEventListener('click',()=>choose(x.dataset.shot)));
+function bowl(){if(active||ended)return;if(balls>=30||wickets>=5){finish();return}active=true;chosen=false;$('bowl').disabled=true;$('ball').style.display='block';$('ball').style.transition='none';$('ball').style.left='50%';$('ball').style.top='31%';say('Ball is coming…','Watch the red ball.');let start=performance.now(),duration=1050+Math.random()*350;function frame(t){let p=Math.min(1,(t-start)/duration);$('ball').style.top=(31+p*51)+'%';$('ball').style.left=(50+Math.sin(p*5+balls)*p*7)+'%';if(p<1){requestAnimationFrame(frame);return}resolve()}requestAnimationFrame(frame)}
+function resolve(){let pitch=pitches[Math.floor(balls/6)],timing=Math.random(),quality=timing;let bonus=shot==='safe'?-.08:shot==='loft'?.12:0;let score=quality+bonus-pitch.bias*.025;let outcome;if(score<.17){outcome='OUT';wickets++;say('WICKET! The fielders get one.','Reset your focus and choose the next shot.')}else{let table=shot==='safe'?[0,1,1,2,2,3]:shot==='drive'?[0,1,2,3,4,4]:[0,0,1,4,6,6];let idx=Math.min(5,Math.floor(Math.max(0,score)*6));outcome=table[idx];if(shot==='loft'&&pitch.name==='DUSTY TURNER'&&Math.random()<.23)outcome='OUT';if(outcome==='OUT'){wickets++;say('CAUGHT! A big swing, but no runs.','Try a different shot on the next delivery.')}else{runs+=outcome;if(outcome===6)say('SIX! Sent over the rope!','That one is travelling.');else if(outcome===4)say('FOUR! Perfect placement.','The crowd loves that shot.');else say(outcome+' run'+(outcome===1?'':'s')+'.','Keep rotating the strike.')}}balls++;active=false;$('bowl').disabled=false;$('ball').style.display='none';update();if(balls%6===0&&balls<30&&wickets<5){phase++;let p=pitches[phase%pitches.length];say('OVER COMPLETE • '+p.name,p.desc)}if(balls>=30||wickets>=5)finish()}
+function finish(){ended=true;$('bowl').textContent='INNINGS COMPLETE';$('bowl').disabled=true;say('INNINGS OVER — '+runs+' RUNS!','You faced '+balls+' balls and lost '+wickets+' wicket(s). Tap RESTART for another innings.')}
+$('bowl').addEventListener('click',bowl);$('restart').addEventListener('click',()=>{runs=0;wickets=0;balls=0;active=false;ended=false;phase=0;$('bowl').textContent='BOWL NEXT BALL';$('bowl').disabled=false;document.querySelectorAll('.shot').forEach(x=>x.style.outline='none');update();say('Ready to face your first ball?','Pick a shot, then bowl.');$('ball').style.display='none'});update();
+</script></body></html>

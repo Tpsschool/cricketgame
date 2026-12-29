@@ -10,7 +10,7 @@
 <div class="below"><div class="status" id="status">Pick a shot to begin.</div><div class="pitchname" id="pitch">PITCH: FRESH TURF</div></div>
 <div class="shots"><button class="shot selected" data-shot="defend">DEFEND<small>Safe • 1–2 runs</small></button><button class="shot" data-shot="drive">DRIVE<small>Balanced • 1–4 runs</small></button><button class="shot" data-shot="loft">LOFT<small>Risky • boundary chance</small></button></div>
 <div class="buttons"><button class="hit" id="bowl">BOWL NEXT BALL</button><button class="next" id="restart">NEW INNINGS ↻</button></div>
-</section><p class="foot">TIMING IS EVERYTHING — tap <b>HIT</b> as the ball reaches the batter, or press <span class="kbd">SPACE</span>. Six overs. Five wickets. Make it count.</p>
+</section><p class="foot">TIMING IS EVERYTHING — press <b>HIT NOW</b> as the ball reaches the batter, tap the pitch, or press <span class="kbd">SPACE</span>. Six overs. Five wickets. Make it count.</p>
 </main>
 <script>
 const $=id=>document.getElementById(id),c=$('game'),ctx=c.getContext('2d');let runs=0,wickets=0,balls=0,overRuns=0,shot='defend',phase='ready',progress=0,last=0,hitDone=false,anim=0,resultText='',pitchIndex=0;
@@ -21,8 +21,8 @@ function say(a,b){$('big').textContent=a;$('small').textContent=b;$('overlay').s
 function hide(){ $('overlay').style.display='none'}
 function choose(s){if(phase==='flight'||phase==='result')return;shot=s;document.querySelectorAll('.shot').forEach(x=>x.classList.toggle('selected',x.dataset.shot===s));$('status').textContent=s.toUpperCase()+' selected — watch the ball.'}
 document.querySelectorAll('.shot').forEach(x=>x.onclick=()=>choose(x.dataset.shot));
-function bowl(){if(phase==='flight'||phase==='result'||balls>=36||wickets>=5)return;phase='flight';progress=0;hitDone=false;$('bowl').disabled=true;$('bowl').textContent='BALL IN PLAY…';$('status').textContent='Watch closely…';hide();last=performance.now();requestAnimationFrame(loop)}
-function loop(t){if(phase!=='flight')return;let dt=Math.min(34,t-last);last=t;progress+=dt/1450;if(progress>=1.08){progress=1.08;resolve(false);return}draw();requestAnimationFrame(loop)}
+function bowl(){if(phase==='flight'){hit();return}if(phase==='result'||balls>=36||wickets>=5)return;phase='flight';progress=0;hitDone=false;$('bowl').disabled=false;$('bowl').textContent='⚡ HIT NOW';$('status').textContent='Watch the ball…';hide();last=performance.now();requestAnimationFrame(loop)}
+function loop(t){if(phase!=='flight')return;let dt=Math.min(34,t-last);last=t;progress+=dt/1450;if(progress>=1.08){progress=1.08;resolve(false);return}if(progress<.58){$('status').textContent='Ball travelling… get ready';}else if(progress<.76){$('status').textContent='NOW… line it up!';}else if(progress<.94){$('status').textContent='HIT NOW!';}else{$('status').textContent='Too late!';}draw();requestAnimationFrame(loop)}
 function hit(){if(phase!=='flight'||hitDone)return;hitDone=true;let timing=progress;resolve(true,timing)}
 function resolve(swung,t=progress){phase='result';let deviation=Math.abs(t-.84),grade=deviation<.055?'PERFECT':deviation<.13?'GOOD':deviation<.23?'LATE':'MISSED';let pitchMod=pitch()[0]==='SLOW PITCH'?.04:pitch()[0]==='GREEN TOP'?.03:0;let quality=Math.max(0,1-deviation*3.6-pitchMod);let wicket=false,scored=0;
 if(!swung||grade==='MISSED'){wicket=shot==='loft'?Math.random()<.55:Math.random()<.32;grade=wicket?'BOWLED!':'DOT BALL';}
@@ -30,7 +30,7 @@ else if(shot==='defend'){scored=quality>.72?(Math.random()<.55?2:1):quality>.4?1
 else if(shot==='drive'){scored=quality>.87?4:quality>.67?(Math.random()<.5?3:2):quality>.38?1:0;wicket=quality<.3&&Math.random()<.2}
 else{scored=quality>.88?6:quality>.69?4:quality>.48?2:0;wicket=quality<.56||Math.random()<(quality>.8?.12:.32)}
 if(wicket){wickets++;resultText='OUT!';$('status').textContent='WICKET — '+grade;}else{runs+=scored;overRuns+=scored;resultText=scored===6?'SIX!':scored===4?'FOUR!':scored===0?'DOT BALL':scored+' RUN'+(scored===1?'':'S');$('status').textContent=(grade==='PERFECT'?'PERFECT TIMING • ':'')+resultText;}
-balls++;update();$('bowl').disabled=false;$('bowl').textContent='BOWL NEXT BALL';if(balls%6===0)overRuns=0;
+balls++;if(balls%6===0)overRuns=0;update();$('bowl').disabled=false;$('bowl').textContent='BOWL NEXT BALL';
 if(wickets>=5||balls>=36){say('INNINGS COMPLETE',runs+' runs from '+Math.floor(balls/6)+'.'+balls%6+' overs.');$('bowl').disabled=true;$('bowl').textContent='INNINGS OVER';}
 else{say(resultText,grade+' timing. '+(scored?'Nice shot!':'Reset and face the next ball.'));}draw();}
 function draw(){let w=960,h=600;ctx.clearRect(0,0,w,h);
@@ -56,7 +56,7 @@ if(phase==='flight'){let p=Math.min(1,progress),x=480+Math.sin(p*7)*20,y=320+p*2
 if(phase==='result'){ctx.fillStyle='#fff';ctx.font='900 55px system-ui';ctx.textAlign='center';ctx.shadowColor='#001';ctx.shadowBlur=10;ctx.fillText(resultText,480,250);ctx.shadowBlur=0}
 ctx.textAlign='left';}
 function person(x,y,s,shirt,skin,side){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle='#101d28';ctx.beginPath();ctx.ellipse(0,0,30,8,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=skin;ctx.beginPath();ctx.arc(0,-55,13,0,Math.PI*2);ctx.fill();ctx.fillStyle=shirt;ctx.beginPath();ctx.roundRect(-17,-43,34,42,8);ctx.fill();ctx.strokeStyle='#17202b';ctx.lineWidth=10;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-9,-8);ctx.lineTo(-14,0);ctx.moveTo(9,-8);ctx.lineTo(14,0);ctx.stroke();ctx.restore()}
-$('bowl').onclick=bowl;$('game').onclick=hit;document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();if(phase==='flight')hit();else bowl()}});
+$('bowl').onclick=bowl;$('game').onclick=()=>{if(phase==='flight')hit();};document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();if(phase==='flight')hit();else bowl()}});
 $('restart').onclick=()=>{runs=0;wickets=0;balls=0;overRuns=0;phase='ready';$('bowl').disabled=false;$('bowl').textContent='BOWL NEXT BALL';update();$('status').textContent='Pick a shot to begin.';say('WELCOME TO THE PITCH','Choose your shot, then bowl your first delivery.');draw()};
 update();draw();
 </script></body></html>

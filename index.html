@@ -1,46 +1,62 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<meta name="theme-color" content="#071b26"><title>PitchShift Cricket</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#081522"><title>PitchShift — Street Cricket</title>
 <style>
-:root{color-scheme:dark;--bg:#071b26;--panel:#102e3b;--mint:#8fffd0;--gold:#ffd36b;--muted:#9bb8c0}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#1b5360 0,transparent 55%),var(--bg);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#f2fbf8;display:flex;justify-content:center;padding:18px}
-main{width:min(100%,760px)}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:5px 0 16px}h1{font-size:clamp(25px,6vw,42px);line-height:1;margin:0;letter-spacing:-1.5px}h1 span{color:var(--mint)}.tag{color:var(--muted);font-size:12px;letter-spacing:2px;font-weight:800}
-.panel{background:linear-gradient(145deg,#143b48,#0c2531);border:1px solid #2a5861;border-radius:22px;padding:16px;box-shadow:0 16px 50px #0005}
-.scorebar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.stat{background:#071d27;border-radius:14px;padding:10px;text-align:center}.stat small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px}.stat strong{font-size:24px}
-#field{position:relative;height:clamp(235px,52vw,340px);overflow:hidden;border-radius:17px;background:linear-gradient(#4c9a70 0 15%,#31845b 15% 100%);border:2px solid #6fc58b}
-.sky{position:absolute;inset:0 0 auto;height:34%;background:linear-gradient(#5aa7b6,#b7d89b);opacity:.9}.stands{position:absolute;top:25%;left:0;right:0;height:18%;background:repeating-linear-gradient(90deg,#163e4c 0 12px,#245767 12px 24px);opacity:.75}
-.rope{position:absolute;inset:12% 7% 5%;border:2px solid #d2f1ad;border-radius:50%}.pitch{position:absolute;left:39%;right:39%;top:30%;bottom:8%;background:#d9bd83;border:2px solid #f3dca7;clip-path:polygon(17% 0,83% 0,100% 100%,0 100%)}
-.crease{position:absolute;left:39%;right:39%;height:2px;background:#fff;top:44%}.stumps{position:absolute;left:50%;top:38%;transform:translateX(-50%);height:27px;width:22px;border-bottom:3px solid #fff}.stumps:before{content:"";position:absolute;bottom:0;left:3px;width:3px;height:24px;background:#fff;box-shadow:7px 0 #fff,14px 0 #fff}
-#ball{position:absolute;width:13px;height:13px;border-radius:50%;background:#ff634e;box-shadow:0 0 12px #ffb09b;left:50%;top:50%;display:none}
-.batter{position:absolute;left:50%;bottom:10%;width:18px;height:38px;background:#f6e8c6;border-radius:10px 10px 4px 4px;transform:translateX(-50%)}.batter:before{content:"";position:absolute;top:-11px;left:3px;width:13px;height:13px;border-radius:50%;background:#f1b77e}
-.bat{position:absolute;bottom:14%;left:53%;height:42px;width:7px;background:#f4d38a;border-radius:4px;transform:rotate(24deg);transform-origin:bottom}
-#message{text-align:center;font-weight:750;min-height:26px;margin:12px 0 6px;color:var(--mint)}.hint{text-align:center;color:var(--muted);font-size:13px;margin:0 0 12px}
-.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.shot{border:1px solid #47717a;background:#173f4b;color:white;border-radius:13px;padding:13px 5px;font-weight:800;font-size:14px;cursor:pointer}.shot:active{transform:scale(.97);background:#286071}.shot span{display:block;font-size:10px;color:#b4d0d1;font-weight:500;margin-top:3px}
-.actions{display:flex;gap:9px;margin-top:10px}.primary,.secondary{flex:1;border:0;border-radius:13px;padding:13px;font-weight:900;font-size:15px;cursor:pointer}.primary{background:var(--mint);color:#08232a}.secondary{background:#244c57;color:#fff;border:1px solid #47717a}
-.rules{margin:14px 2px 0;color:var(--muted);font-size:12px;line-height:1.6;text-align:center}
-@media(min-width:600px){.panel{padding:22px}.shot{padding:15px}}
-</style></head>
-<body><main>
-<header><div><div class="tag">A DIFFERENT KIND OF STREET CRICKET</div><h1>Pitch<span>Shift</span></h1></div><div class="tag">ARCADE • 01</div></header>
+*{box-sizing:border-box}body{margin:0;background:#081522;color:#eff8f4;font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh;padding:14px;display:grid;place-items:center}.app{width:min(100%,820px)}header{display:flex;align-items:center;justify-content:space-between;margin:3px 2px 13px}.brand{font-size:clamp(25px,5vw,38px);font-weight:950;letter-spacing:-1.8px}.brand em{font-style:normal;color:#8cf5c7}.sub{font-size:10px;letter-spacing:2.4px;color:#8ba6b6;font-weight:800}.live{font-size:11px;color:#a4c4cf;border:1px solid #294556;border-radius:30px;padding:7px 10px}.panel{background:linear-gradient(145deg,#142a3b,#0d1d2c);border:1px solid #294456;border-radius:22px;padding:12px;box-shadow:0 18px 55px #0006}.score{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:7px;margin-bottom:10px}.cell{background:#091724;border:1px solid #20394a;border-radius:12px;padding:8px 10px}.cell small{display:block;color:#809baa;font-size:9px;font-weight:800;letter-spacing:1.2px}.cell b{font-size:clamp(19px,4vw,27px);font-variant-numeric:tabular-nums}.cell:first-child b{color:#8cf5c7}.stage{position:relative;border-radius:16px;overflow:hidden;background:#183b38;border:1px solid #3e7460}.stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/10;touch-action:manipulation}.overlay{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}.callout{background:#071522dd;border:1px solid #9ef3cd66;padding:12px 18px;border-radius:15px;text-align:center;backdrop-filter:blur(8px);max-width:85%;box-shadow:0 10px 35px #0005}.callout strong{display:block;font-size:clamp(17px,4vw,25px);letter-spacing:.5px}.callout span{font-size:12px;color:#b2c8ca}.below{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:11px 2px 8px}.status{font-size:13px;font-weight:800;color:#a9e9cd}.pitchname{font-size:10px;color:#8aa3af;letter-spacing:1.1px;text-align:right}.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.shot,.hit,.next{border:0;border-radius:13px;min-height:49px;font-weight:900;cursor:pointer;font-size:13px}.shot{background:#1a3548;color:#eaf5f5;border:1px solid #34566a}.shot small{display:block;font-size:9px;color:#9db8c3;font-weight:600;margin-top:3px}.shot.selected{background:#244f4c;border:2px solid #8cf5c7;color:#a7ffda}.buttons{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;margin-top:8px}.hit{background:linear-gradient(180deg,#9effd2,#4ed7a2);color:#06251d;font-size:17px;letter-spacing:1px;box-shadow:0 4px 0 #218d68}.hit:disabled{opacity:.45;box-shadow:none;cursor:default}.next{background:#20394a;color:#e4f4f4;border:1px solid #385a6d}.foot{font-size:10px;color:#78909e;text-align:center;margin:12px 5px 0;line-height:1.5}.kbd{border:1px solid #476477;border-radius:5px;padding:1px 5px;color:#c9e4e4}@media(max-width:430px){body{padding:9px}.panel{padding:9px}.cell{padding:7px}.cell small{font-size:8px}.shot{font-size:11px}.live{font-size:9px}}
+</style></head><body><main class="app">
+<header><div><div class="sub">THE STREET CRICKET ARCADE</div><div class="brand">PITCH<em>SHIFT</em></div></div><div class="live">● LIVE INNINGS</div></header>
 <section class="panel">
-<div class="scorebar"><div class="stat"><small>RUNS</small><strong id="runs">0</strong></div><div class="stat"><small>OVERS</small><strong id="overs">0.0</strong></div><div class="stat"><small>WICKETS</small><strong id="wickets">0</strong></div></div>
-<div id="field"><div class="sky"></div><div class="stands"></div><div class="rope"></div><div class="pitch"></div><div class="crease"></div><div class="stumps"></div><div class="batter"></div><div class="bat"></div><div id="ball"></div></div>
-<div id="message">Ready to face your first ball?</div><p class="hint" id="hint">Pick a shot, then time your swing when the ball arrives.</p>
-<div class="controls"><button class="shot" data-shot="safe">DEFEND<span>Steady • lower risk</span></button><button class="shot" data-shot="drive">DRIVE<span>Balanced • classic</span></button><button class="shot" data-shot="loft">LOFT<span>Big hit • risky</span></button></div>
-<div class="actions"><button class="primary" id="bowl">BOWL NEXT BALL</button><button class="secondary" id="restart">RESTART</button></div>
-<p class="rules">THE TWIST: the pitch shifts every over. Read the bounce, choose your shot, and build your score in 5 overs. No downloads. Just play.</p>
-</section></main>
+<div class="score"><div class="cell"><small>SCORE</small><b id="score">0/0</b></div><div class="cell"><small>OVERS</small><b id="overs">0.0</b></div><div class="cell"><small>THIS OVER</small><b id="overruns">0</b></div><div class="cell"><small>CHASE</small><b id="target">—</b></div></div>
+<div class="stage"><canvas id="game" width="960" height="600" aria-label="Animated cricket ground showing bowler, batsman and ball"></canvas><div class="overlay" id="overlay"><div class="callout"><strong id="big">WELCOME TO THE PITCH</strong><span id="small">Choose your shot, then bowl your first delivery.</span></div></div></div>
+<div class="below"><div class="status" id="status">Pick a shot to begin.</div><div class="pitchname" id="pitch">PITCH: FRESH TURF</div></div>
+<div class="shots"><button class="shot selected" data-shot="defend">DEFEND<small>Safe • 1–2 runs</small></button><button class="shot" data-shot="drive">DRIVE<small>Balanced • 1–4 runs</small></button><button class="shot" data-shot="loft">LOFT<small>Risky • boundary chance</small></button></div>
+<div class="buttons"><button class="hit" id="bowl">BOWL NEXT BALL</button><button class="next" id="restart">NEW INNINGS ↻</button></div>
+</section><p class="foot">TIMING IS EVERYTHING — tap <b>HIT</b> as the ball reaches the batter, or press <span class="kbd">SPACE</span>. Six overs. Five wickets. Make it count.</p>
+</main>
 <script>
-const $=id=>document.getElementById(id);let runs=0,wickets=0,balls=0,shot='drive',active=false,ended=false,phase=0,chosen=false;
-const pitches=[{name:'TRUE BOUNCE',desc:'A friendly pitch. Play your timing.',bias:0},{name:'SLOW SURFACE',desc:'The ball holds up. Lofting is harder.',bias:-1},{name:'GREEN TOP',desc:'Extra movement. Defend carefully.',bias:1},{name:'DUSTY TURNER',desc:'Unpredictable bounce. Take a chance.',bias:2},{name:'NIGHT STREET',desc:'The ball skids under the lights.',bias:0}];
-function update(){ $('runs').textContent=runs;$('wickets').textContent=wickets;$('overs').textContent=Math.floor(balls/6)+'.'+balls%6;}
-function say(a,b){$('message').textContent=a;$('hint').textContent=b;}
-function choose(s){if(active||ended)return;shot=s;chosen=true;document.querySelectorAll('.shot').forEach(x=>x.style.outline=x.dataset.shot===s?'2px solid #8fffd0':'none');say(s.toUpperCase()+' selected','Tap BOWL NEXT BALL when ready.');}
-document.querySelectorAll('.shot').forEach(x=>x.addEventListener('click',()=>choose(x.dataset.shot)));
-function bowl(){if(active||ended)return;if(balls>=30||wickets>=5){finish();return}active=true;chosen=false;$('bowl').disabled=true;$('ball').style.display='block';$('ball').style.transition='none';$('ball').style.left='50%';$('ball').style.top='31%';say('Ball is coming…','Watch the red ball.');let start=performance.now(),duration=1050+Math.random()*350;function frame(t){let p=Math.min(1,(t-start)/duration);$('ball').style.top=(31+p*51)+'%';$('ball').style.left=(50+Math.sin(p*5+balls)*p*7)+'%';if(p<1){requestAnimationFrame(frame);return}resolve()}requestAnimationFrame(frame)}
-function resolve(){let pitch=pitches[Math.floor(balls/6)],timing=Math.random(),quality=timing;let bonus=shot==='safe'?-.08:shot==='loft'?.12:0;let score=quality+bonus-pitch.bias*.025;let outcome;if(score<.17){outcome='OUT';wickets++;say('WICKET! The fielders get one.','Reset your focus and choose the next shot.')}else{let table=shot==='safe'?[0,1,1,2,2,3]:shot==='drive'?[0,1,2,3,4,4]:[0,0,1,4,6,6];let idx=Math.min(5,Math.floor(Math.max(0,score)*6));outcome=table[idx];if(shot==='loft'&&pitch.name==='DUSTY TURNER'&&Math.random()<.23)outcome='OUT';if(outcome==='OUT'){wickets++;say('CAUGHT! A big swing, but no runs.','Try a different shot on the next delivery.')}else{runs+=outcome;if(outcome===6)say('SIX! Sent over the rope!','That one is travelling.');else if(outcome===4)say('FOUR! Perfect placement.','The crowd loves that shot.');else say(outcome+' run'+(outcome===1?'':'s')+'.','Keep rotating the strike.')}}balls++;active=false;$('bowl').disabled=false;$('ball').style.display='none';update();if(balls%6===0&&balls<30&&wickets<5){phase++;let p=pitches[phase%pitches.length];say('OVER COMPLETE • '+p.name,p.desc)}if(balls>=30||wickets>=5)finish()}
-function finish(){ended=true;$('bowl').textContent='INNINGS COMPLETE';$('bowl').disabled=true;say('INNINGS OVER — '+runs+' RUNS!','You faced '+balls+' balls and lost '+wickets+' wicket(s). Tap RESTART for another innings.')}
-$('bowl').addEventListener('click',bowl);$('restart').addEventListener('click',()=>{runs=0;wickets=0;balls=0;active=false;ended=false;phase=0;$('bowl').textContent='BOWL NEXT BALL';$('bowl').disabled=false;document.querySelectorAll('.shot').forEach(x=>x.style.outline='none');update();say('Ready to face your first ball?','Pick a shot, then bowl.');$('ball').style.display='none'});update();
+const $=id=>document.getElementById(id),c=$('game'),ctx=c.getContext('2d');let runs=0,wickets=0,balls=0,overRuns=0,shot='defend',phase='ready',progress=0,last=0,hitDone=false,anim=0,resultText='',pitchIndex=0;
+const pitches=[['FRESH TURF','TRUE BOUNCE'],['SLOW PITCH','BALL HOLDS UP'],['DUSTY TRACK','UNEVEN BOUNCE'],['NIGHT MATCH','SKIDS ON'],['GREEN TOP','EXTRA MOVEMENT'],['STREET DUST','SPIN & GRIP']];
+function pitch(){return pitches[Math.floor(balls/6)%pitches.length]}
+function update(){ $('score').textContent=runs+'/'+wickets;$('overs').textContent=Math.floor(balls/6)+'.'+balls%6;$('overruns').textContent=overRuns;$('pitch').textContent='PITCH: '+pitch()[0];}
+function say(a,b){$('big').textContent=a;$('small').textContent=b;$('overlay').style.display='grid'}
+function hide(){ $('overlay').style.display='none'}
+function choose(s){if(phase==='flight'||phase==='result')return;shot=s;document.querySelectorAll('.shot').forEach(x=>x.classList.toggle('selected',x.dataset.shot===s));$('status').textContent=s.toUpperCase()+' selected — watch the ball.'}
+document.querySelectorAll('.shot').forEach(x=>x.onclick=()=>choose(x.dataset.shot));
+function bowl(){if(phase==='flight'||phase==='result'||balls>=36||wickets>=5)return;phase='flight';progress=0;hitDone=false;$('bowl').disabled=true;$('bowl').textContent='BALL IN PLAY…';$('status').textContent='Watch closely…';hide();last=performance.now();requestAnimationFrame(loop)}
+function loop(t){if(phase!=='flight')return;let dt=Math.min(34,t-last);last=t;progress+=dt/1450;if(progress>=1.08){progress=1.08;resolve(false);return}draw();requestAnimationFrame(loop)}
+function hit(){if(phase!=='flight'||hitDone)return;hitDone=true;let timing=progress;resolve(true,timing)}
+function resolve(swung,t=progress){phase='result';let deviation=Math.abs(t-.84),grade=deviation<.055?'PERFECT':deviation<.13?'GOOD':deviation<.23?'LATE':'MISSED';let pitchMod=pitch()[0]==='SLOW PITCH'?.04:pitch()[0]==='GREEN TOP'?.03:0;let quality=Math.max(0,1-deviation*3.6-pitchMod);let wicket=false,scored=0;
+if(!swung||grade==='MISSED'){wicket=shot==='loft'?Math.random()<.55:Math.random()<.32;grade=wicket?'BOWLED!':'DOT BALL';}
+else if(shot==='defend'){scored=quality>.72?(Math.random()<.55?2:1):quality>.4?1:0;wicket=quality<.25&&Math.random()<.18}
+else if(shot==='drive'){scored=quality>.87?4:quality>.67?(Math.random()<.5?3:2):quality>.38?1:0;wicket=quality<.3&&Math.random()<.2}
+else{scored=quality>.88?6:quality>.69?4:quality>.48?2:0;wicket=quality<.56||Math.random()<(quality>.8?.12:.32)}
+if(wicket){wickets++;resultText='OUT!';$('status').textContent='WICKET — '+grade;}else{runs+=scored;overRuns+=scored;resultText=scored===6?'SIX!':scored===4?'FOUR!':scored===0?'DOT BALL':scored+' RUN'+(scored===1?'':'S');$('status').textContent=(grade==='PERFECT'?'PERFECT TIMING • ':'')+resultText;}
+balls++;update();$('bowl').disabled=false;$('bowl').textContent='BOWL NEXT BALL';if(balls%6===0)overRuns=0;
+if(wickets>=5||balls>=36){say('INNINGS COMPLETE',runs+' runs from '+Math.floor(balls/6)+'.'+balls%6+' overs.');$('bowl').disabled=true;$('bowl').textContent='INNINGS OVER';}
+else{say(resultText,grade+' timing. '+(scored?'Nice shot!':'Reset and face the next ball.'));}draw();}
+function draw(){let w=960,h=600;ctx.clearRect(0,0,w,h);
+// night sky and floodlights
+let g=ctx.createLinearGradient(0,0,0,600);g.addColorStop(0,'#142b48');g.addColorStop(.55,'#254b52');g.addColorStop(1,'#246047');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ctx.fillStyle='#0a1829';ctx.fillRect(0,0,w,180);
+for(let i=0;i<110;i++){let x=(i*83)%960,y=12+(i*37)%140;ctx.fillStyle=i%3?'#b8e9e0':'#ffe9a8';ctx.globalAlpha=.5+(i%4)*.1;ctx.fillRect(x,y,2,2)}ctx.globalAlpha=1;
+for(let x of [85,875]){ctx.fillStyle='#a8c7d0';ctx.fillRect(x,20,7,175);ctx.fillStyle='#eafaff';ctx.fillRect(x-38,15,82,13);let glow=ctx.createRadialGradient(x,30,5,x,100,145);glow.addColorStop(0,'#eaffd855');glow.addColorStop(1,'#d8fff000');ctx.fillStyle=glow;ctx.fillRect(x-160,0,320,300)}
+// stands
+ctx.fillStyle='#172c3b';ctx.fillRect(0,165,960,105);for(let y=177;y<255;y+=18){for(let x=10;x<960;x+=17){ctx.fillStyle=['#e5a17b','#d5dce1','#e5ce7c','#86b5a9'][((x*7+y*3)>>2)%4];ctx.fillRect(x,y,9,8)}}
+ctx.fillStyle='#1d633e';ctx.fillRect(0,270,960,330);let oval=ctx.createRadialGradient(480,410,20,480,430,510);oval.addColorStop(0,'#4a9a58');oval.addColorStop(1,'#174b39');ctx.fillStyle=oval;ctx.fillRect(0,270,960,330);
+ctx.strokeStyle='#b3d6a2';ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(480,450,420,170,0,0,Math.PI*2);ctx.stroke();
+// pitch perspective
+ctx.fillStyle='#b99868';ctx.beginPath();ctx.moveTo(410,280);ctx.lineTo(550,280);ctx.lineTo(610,600);ctx.lineTo(350,600);ctx.closePath();ctx.fill();ctx.strokeStyle='#dfc08a';ctx.lineWidth=3;ctx.stroke();
+ctx.strokeStyle='#fff1cf';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(400,510);ctx.lineTo(560,510);ctx.moveTo(421,305);ctx.lineTo(539,305);ctx.stroke();
+// bowler at far end
+person(480,325,.72,'#e8eee9','#d69b75',-1);ctx.strokeStyle='#fff';ctx.lineWidth=4;for(let x of [464,480,496]){ctx.beginPath();ctx.moveTo(x,295);ctx.lineTo(x,317);ctx.stroke()}ctx.fillStyle='#fff';ctx.fillRect(461,292,38,4);
+// batter close end
+person(480,520,1.2,'#e7e9f1','#c98e68',1);
+ctx.save();ctx.translate(512,520);ctx.rotate(phase==='flight'&&progress>.7?-.7:-.2);ctx.fillStyle='#d6a15c';ctx.fillRect(0,-62,12,78);ctx.fillStyle='#704c32';ctx.fillRect(3,7,6,15);ctx.restore();
+// ball
+if(phase==='flight'){let p=Math.min(1,progress),x=480+Math.sin(p*7)*20,y=320+p*205,r=5+p*10;ctx.fillStyle='#ff604f';ctx.shadowColor='#ff9a79';ctx.shadowBlur=20;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#fff1e8';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,r*.6,-1,1);ctx.stroke()}
+if(phase==='result'){ctx.fillStyle='#fff';ctx.font='900 55px system-ui';ctx.textAlign='center';ctx.shadowColor='#001';ctx.shadowBlur=10;ctx.fillText(resultText,480,250);ctx.shadowBlur=0}
+ctx.textAlign='left';}
+function person(x,y,s,shirt,skin,side){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle='#101d28';ctx.beginPath();ctx.ellipse(0,0,30,8,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=skin;ctx.beginPath();ctx.arc(0,-55,13,0,Math.PI*2);ctx.fill();ctx.fillStyle=shirt;ctx.beginPath();ctx.roundRect(-17,-43,34,42,8);ctx.fill();ctx.strokeStyle='#17202b';ctx.lineWidth=10;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-9,-8);ctx.lineTo(-14,0);ctx.moveTo(9,-8);ctx.lineTo(14,0);ctx.stroke();ctx.restore()}
+$('bowl').onclick=bowl;$('game').onclick=hit;document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();if(phase==='flight')hit();else bowl()}});
+$('restart').onclick=()=>{runs=0;wickets=0;balls=0;overRuns=0;phase='ready';$('bowl').disabled=false;$('bowl').textContent='BOWL NEXT BALL';update();$('status').textContent='Pick a shot to begin.';say('WELCOME TO THE PITCH','Choose your shot, then bowl your first delivery.');draw()};
+update();draw();
 </script></body></html>
